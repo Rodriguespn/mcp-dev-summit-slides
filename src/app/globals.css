@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--theme-bg);
+  --color-foreground: var(--theme-fg);
+  --color-sb-green: #3ECF8E;
+  --color-sb-green-light: #4FF8A8;
+  --color-sb-green-dark: #24B47E;
+  --color-sb-surface: var(--theme-surface);
+  --color-sb-secondary: var(--theme-secondary);
+  --color-sb-border: var(--theme-border);
+  --color-sb-muted: var(--theme-muted);
+  --color-sb-card: var(--theme-card);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+}
+
+/* Light mode (default) */
+:root {
+  --theme-bg: #FFFFFF;
+  --theme-fg: #090909;
+  --theme-surface: #F8F9FA;
+  --theme-secondary: #F2F2F2;
+  --theme-border: #EFEFEF;
+  --theme-muted: #666666;
+  --theme-card: #FFFFFF;
+}
+
+/* Dark mode — based on slide 1 globe background (#1a1a1a) */
+:root.dark {
+  --theme-bg: #1a1a1a;
+  --theme-fg: #f0f0f0;
+  --theme-surface: #222222;
+  --theme-secondary: #262626;
+  --theme-border: #333333;
+  --theme-muted: #999999;
+  --theme-card: #1f1f1f;
+}
+
+/* Scale all rem-based layout with the smaller of viewport width or height.
+   At 1280×720 → 16px (design baseline). Scales down on small screens, up on large. */
+html {
+  font-size: clamp(8px, min(1.25vw, 2.22vh), 20px);
+}
+
+* {
+  scrollbar-width: none;
+}
+
+body {
+  background: var(--theme-bg);
+  color: var(--theme-fg);
+  font-family: var(--font-sans), Arial, sans-serif;
+  overflow: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Slide transitions */
+.slide {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children animations */
+.slide.active .stagger {
+  animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+.slide.active .stagger:nth-child(1) { animation-delay: 0.1s; }
+.slide.active .stagger:nth-child(2) { animation-delay: 0.2s; }
+.slide.active .stagger:nth-child(3) { animation-delay: 0.3s; }
+.slide.active .stagger:nth-child(4) { animation-delay: 0.4s; }
+.slide.active .stagger:nth-child(5) { animation-delay: 0.5s; }
+.slide.active .stagger:nth-child(6) { animation-delay: 0.6s; }
+.slide.active .stagger:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Alternate entrance directions for visual variety on consecutive slides */
+@keyframes fadeSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide-specific stagger overrides for directional variety */
+.slide-from-left.active .stagger {
+  animation-name: fadeSlideFromLeft;
+}
+
+.slide-from-right.active .stagger {
+  animation-name: fadeSlideFromRight;
+}
+
+/* Analogy reveal — scale + fade with orchestrated children */
+@keyframes revealScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.analogy-reveal {
+  animation: revealScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.analogy-reveal .analogy-child {
+  opacity: 0;
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.analogy-reveal .analogy-child:nth-child(1) { animation-delay: 0.15s; }
+.analogy-reveal .analogy-child:nth-child(2) { animation-delay: 0.3s; }
+.analogy-reveal .analogy-child:nth-child(3) { animation-delay: 0.45s; }
+.analogy-reveal .analogy-child:nth-child(4) { animation-delay: 0.6s; }
+
+/* Comparison card hover — subtle lift */
+.card-hover {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Green accent bar grow animation */
+@keyframes accentGrow {
+  from {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+.slide.active .accent-bar {
+  animation: accentGrow 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.3s;
+  transform: scaleY(0);
+}
+
+/* Pill / tag */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Progress bar at bottom */
+.slide-progress {
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pulse animation for live indicators */
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.pulse-green {
+  animation: pulse-green 2s ease-in-out infinite;
+}
+
+/* ─── Portrait orientation overlay ─── */
+.portrait-overlay {
+  display: none;
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  .portrait-overlay {
+    display: flex;
+    background: var(--theme-bg);
+  }
+  .presentation-content {
+    display: none;
+  }
+}
+
+@keyframes rotatePhone {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  50% { transform: rotate(-90deg); }
+  75% { transform: rotate(-90deg); }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: opacity 0.15s ease;
+    transform: none !important;
+  }
+  .slide.active .stagger {
+    animation: none;
+    opacity: 1;
+  }
+  .slide.active .accent-bar {
+    animation: none;
+    transform: scaleY(1);
+  }
+  .analogy-reveal,
+  .analogy-reveal .analogy-child {
+    animation: none;
+    opacity: 1;
+  }
+  .card-hover {
+    transition: none;
+  }
+  .card-hover:hover {
+    transform: none;
+  }
+  .slide-progress {
+    transition: none;
+  }
+  .pulse-green {
+    animation: none;
+  }
+}
